@@ -1,107 +1,100 @@
 import allure
 
 from locators.order_locators import OrderLocators
-from variables import URL_MAIN_PAGE
 from selenium.webdriver.common.keys import Keys
+from pages.base_page import BasePage
 
 
-class OrderPage:
+class OrderPage(BasePage):
 
-    @allure.step("Открытие главной страницы")
-    def open_page(self, driver_firefox):
-        driver_firefox.get(URL_MAIN_PAGE)
+    def __init__(self, driver):
+        super().__init__(driver)
 
     @allure.step("Клик по кнопке Заказать в шапке")
-    def click_head_oreder_button(self, driver_firefox):
-        driver_firefox.find_element(*OrderLocators.ORDER_BUTTON_HEAD).click()
+    def click_head_oreder_button(self):
+        self.click(OrderLocators.ORDER_BUTTON_HEAD)
 
     @allure.step("Клик по кнопке Заказать в центре")
-    def click_center_order_button(self, driver_firefox):
-        element = driver_firefox.find_element(
-            *OrderLocators.ORDER_BUTTON_CENTER)
-        driver_firefox.execute_script("arguments[0].scrollIntoView(true);",
-                                      element)
-        driver_firefox.execute_script("arguments[0].click();", element)
+    def click_center_order_button(self):
+        element = self.find_element(OrderLocators.ORDER_BUTTON_CENTER)
+        self.js_scroll_into_view(element)
+        self.js_click(element)
 
     @allure.step("Заполнение поля 'Имя'")
-    def user_name(self, driver_firefox, first_name):
-        driver_firefox.find_element(
-            *OrderLocators.FIRST_NAME).send_keys(first_name)
+    def user_name(self, first_name):
+        self.send_keys(OrderLocators.FIRST_NAME, first_name)
 
     @allure.step("Заполнение поля 'Фамилия'")
-    def user_last_name(self, driver_firefox, last_name):
-        driver_firefox.find_element(
-            *OrderLocators.LAST_NAME).send_keys(last_name)
+    def user_last_name(self, last_name):
+        self.send_keys(OrderLocators.LAST_NAME, last_name)
 
     @allure.step("Заполнение поля 'Адрес'")
-    def user_address(self, driver_firefox, address):
-        driver_firefox.find_element(*OrderLocators.ADDRESS).send_keys(address)
+    def user_address(self, address):
+        self.send_keys(OrderLocators.ADDRESS, address)
 
     @allure.step("Заполнение поля 'Метро'")
-    def metro(self, driver_firefox, metro):
-        driver_firefox.find_element(*OrderLocators.METRO).send_keys(metro)
-        driver_firefox.find_element(*OrderLocators.LIST_STATION).click()
+    def metro(self, metro):
+        self.send_keys(OrderLocators.METRO, metro)
+        self.click(OrderLocators.LIST_STATION)
 
     @allure.step("Заполнение поля 'Телефон'")
-    def user_phone(self, driver_firefox, phone):
-        driver_firefox.find_element(*OrderLocators.TELEPHON).send_keys(phone)
+    def user_phone(self, phone):
+        self.send_keys(OrderLocators.TELEPHON, phone)
 
     @allure.step("Клик по кнопке 'Далее' в форме информации о пользователе")
-    def click_button_next(self, driver_firefox):
-        driver_firefox.find_element(*OrderLocators.BUTTON_NEXT).click()
+    def click_button_next(self):
+        self.click(OrderLocators.BUTTON_NEXT)
 
     @allure.step("Заполнение поля 'Дата доставки'")
-    def date_of_delivery(self, driver_firefox, data):
-        (driver_firefox.find_element(*OrderLocators.DATE_DELIVERY)
-         .send_keys(data, Keys.ENTER))
+    def date_of_delivery(self, data):
+        self.send_keys(OrderLocators.DATE_DELIVERY, data)
+        self.send_keys(OrderLocators.DATE_DELIVERY, Keys.ENTER)
 
     @allure.step("Заполнение поля 'Время аренды'")
-    def rental_time(self, driver_firefox, day):
-        driver_firefox.find_element(*OrderLocators.RENT_TIME).click()
+    def rental_time(self,  day):
+        self.click(OrderLocators.RENT_TIME)
         select_rent_time_locator = (OrderLocators.SELECT_RENT_TIME[0],
                                     OrderLocators.SELECT_RENT_TIME[1].format(
                                         day))
-        driver_firefox.find_element(*select_rent_time_locator).click()
+        self.click(select_rent_time_locator)
 
     @allure.step("Выбор цвета")
-    def checkbox_color(self, driver_firefox, color):
+    def checkbox_color(self, color):
         if color == 'чёрный жемчуг':
-            driver_firefox.find_element(
-                *OrderLocators.BLACK_COLOR_CHECKBOX).click()
+            self.click(OrderLocators.BLACK_COLOR_CHECKBOX)
         elif color == 'серая безысходность':
-            driver_firefox.find_element(
-                *OrderLocators.GREY_COLOR_CHECKBOX).click()
+            self.click(OrderLocators.GREY_COLOR_CHECKBOX)
 
     @allure.step("Заполнение поля 'Комментарии к заказу'")
-    def comment_for_courier(self, driver_firefox, comment):
-        driver_firefox.find_element(*OrderLocators.COMMENT).send_keys(comment)
+    def comment_for_courier(self, comment):
+        self.send_keys(OrderLocators.COMMENT, comment)
 
     @allure.step("Клик по кнопке 'Заказать'")
-    def click_button_order(self, driver_firefox):
-        driver_firefox.find_element(*OrderLocators.ORDER_BUTTON).click()
+    def click_button_order(self):
+        self.click(OrderLocators.ORDER_BUTTON)
 
     @allure.step("Клик по кнопке 'Да' в окне подтверждения заказа")
-    def click_button_confirmation(self, driver_firefox):
-        driver_firefox.find_element(*OrderLocators.YES_BUTTON).click()
+    def click_button_confirmation(self):
+        self.click(OrderLocators.YES_BUTTON)
 
     @allure.step("Проверка текста в окне подтверждения заказа")
-    def confirmation_window(self, driver_firefox):
-        return driver_firefox.find_element(*OrderLocators.ORDER_COMPLETED).text
+    def confirmation_window(self):
+        return self.get_text(OrderLocators.ORDER_COMPLETED)
 
     @allure.step("Заполнение полей формы заказа")
     def rent_order(self,
-                   driver_firefox, name, last_name, address, metro, telephone,
+                   name, last_name, address, metro, telephone,
                    delivery_date, rent_days, colour, comment):
-        self.user_name(driver_firefox, name)
-        self.user_last_name(driver_firefox, last_name)
-        self.user_address(driver_firefox, address)
-        self.metro(driver_firefox, metro)
-        self.user_phone(driver_firefox, telephone)
-        self.click_button_next(driver_firefox)
-        self.date_of_delivery(driver_firefox, delivery_date)
-        self.rental_time(driver_firefox, rent_days)
-        self.checkbox_color(driver_firefox, colour)
-        self.comment_for_courier(driver_firefox, comment)
-        self.click_button_order(driver_firefox)
-        self.click_button_confirmation(driver_firefox)
-        self.confirmation_window(driver_firefox)
+        self.user_name(name)
+        self.user_last_name(last_name)
+        self.user_address(address)
+        self.metro(metro)
+        self.user_phone(telephone)
+        self.click_button_next()
+        self.date_of_delivery(delivery_date)
+        self.rental_time(rent_days)
+        self.checkbox_color(colour)
+        self.comment_for_courier(comment)
+        self.click_button_order()
+        self.click_button_confirmation()
+        self.confirmation_window()

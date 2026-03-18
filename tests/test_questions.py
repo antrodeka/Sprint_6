@@ -1,7 +1,7 @@
 import allure
 import pytest
 
-from variables import QuestionsAnswers
+from variables import QuestionsAnswers, URL_MAIN_PAGE
 from pages.questions_page import QuestionsPage
 
 
@@ -11,9 +11,10 @@ class TestQuestions:
     @pytest.mark.parametrize('index, answer',
                              QuestionsAnswers.QUESTIONS_ANSWERS_LIST)
     def test_questions_answers(self, driver_firefox, index, answer):
-        page = QuestionsPage()
-        page.open_page(driver_firefox)
-        page.scroll_to_questions(driver_firefox)
-        page.get_question(driver_firefox, index)
-        answer_text = page.get_answer(driver_firefox, index)
+        self.driver = driver_firefox
+        self.driver.get(URL_MAIN_PAGE)
+        que_page = QuestionsPage(self.driver)
+        que_page.scroll_to_questions()
+        que_page.get_question(index)
+        answer_text = que_page.get_answer(index)
         assert answer_text == answer

@@ -1,8 +1,11 @@
 # Виртуальное окружение
+venv/*
 venv/
 
 # Кэш Python
 __pycache__/
+__pycache__/*
+*/__pycache__/
 *.pyc
 
 # Pytest
